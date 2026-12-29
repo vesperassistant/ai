@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c1f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vesper">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Vesper</title><style>
+:root{color-scheme:dark;--bg:#120c1f;--card:#1f1536;--line:#3b2a63;--ink:#f1ecff;--mute:#b3a6d6;--glow:#b794ff;--alt:#f0a6ff}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 80% -10%,#452579,var(--bg) 55%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 160px);max-width:560px;margin:auto;overflow-wrap:anywhere}
+h1{font-size:28px;line-height:1.15}h2{font-size:18px;margin:24px 0 8px}small,.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}
+.now{border-color:var(--glow);box-shadow:0 0 18px #b794ff55}.done{opacity:.55}.done b{text-decoration:line-through}
+button,input,select{font:inherit;color:var(--ink);background:#2b1d4a;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
+button{cursor:pointer;min-width:44px;transition:transform .1s}button:active{transform:scale(.95)}
+.main,.on{background:var(--glow);color:#1a0b33;border-color:var(--glow);font-weight:700}
+.bar{height:10px;background:#0006;border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--alt),var(--glow));transition:width .5s}
+footer{position:fixed;bottom:0;left:0;right:0;background:#120c1ff2;border-top:1px solid var(--line);padding:8px 8px calc(env(safe-area-inset-bottom) + 6px)}
+form.cmd,nav{display:flex;gap:6px;max-width:544px;margin:auto}form.cmd input{flex:1;min-width:0}
+nav button{flex:1;background:none;border:0;font-size:13px;color:var(--mute)}nav button.on{color:var(--glow);background:#b794ff1c}
+dialog{margin:auto;width:min(92vw,420px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px}dialog::backdrop{background:#000a}
+label{display:block;margin:8px 0}label input,label select{width:100%}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 140px);background:var(--alt);color:#2a0a33;padding:12px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .3s}#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="view"></main><div id="toast" role="status"></div>
+<footer><form class="cmd" id="cmd"><input id="q" aria-label="Command" placeholder="Try: next class?" autocomplete="off"><button class="main">Go</button></form><nav id="nav"></nav></footer>
+<dialog id="dlg"></dialog><input type="file" id="file" accept=".json" hidden><script src="app.js"></script></body></html>
